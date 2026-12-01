@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5ede1">
+<meta name="description" content="온재溫齋. 민화와 전통을 주제로 전시를 기획하고, 디자인·인쇄·현장 설치까지 함께하는 전시 에이전시입니다.">
+<title>온재 溫齋 | 민화·전통 전시 에이전시</title>
+<style>
+  /* 한림명조 © 학교법인일송학원 · https://www.hallym.ac.kr/hallym/410/subview.do */
+  @font-face {
+    font-family: 'HanlimMyungjo';
+    src: url('fonts/HallymMjo-Regular.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2204@1.0/HallymMjo-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'HanlimMyungjo';
+    src: url('fonts/HallymMjo-Bold.woff2') format('woff2'),
+         url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2204@1.0/HallymMjo-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --paper: #f5ede1;
+    --ink: #32241c;
+    --muted: #675144;
+    --accent: #885333;
+    --gutter: max(56px, (100% - 1320px) / 2);
+    --serif: "HanlimMyungjo", "Noto Serif KR", "KoPub Batang", "Batang", "AppleMyungjo", serif;
+    --sans: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); word-break: keep-all; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  button { color: inherit; font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  h1, h2, h3, p, figure { margin: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.25; }
+  .wrap { margin-inline: var(--gutter); }
+  .skip { position: fixed; z-index: 5; left: 1rem; top: 1rem; padding: .6rem 1rem; background: var(--paper); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; min-height: 87px; gap: 20px; }
+  .brand { display: inline-block; line-height: 0; }
+  .brand img { width: 140px; height: auto; }
+  nav { display: flex; gap: clamp(22px, 4vw, 55px); font-size: .94rem; }
+  nav a { display: flex; align-items: center; min-height: 44px; }
+  nav a:hover { color: var(--accent); }
+  .carousel { background: #36251c; color: #f7f0e2; }
+  .viewport { overflow: hidden; }
+  .track { display: flex; transform: translateX(var(--offset, 0%)); transition: transform .55s cubic-bezier(.23,.71,.32,1); }
+  .slide {
+    flex: 0 0 100%; min-width: 0; min-height: clamp(440px, 41vw, 590px);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: #36251c; overflow: hidden;
+  }
+  .slide:nth-child(2) { background: #4b3426; }
+  .slide:nth-child(3) { background: #513526; }
+  .slide-copy { align-self: center; padding: 48px clamp(28px, 4vw, 64px) 48px max(56px, calc((200% - 1320px) / 2)); }
+  .eyebrow { color: #e4c8a4; font-size: .9rem; letter-spacing: .14em; margin-bottom: 24px; }
+  .slide h1, .slide h2 { font-size: clamp(1.5rem, 2.8vw, 2.833rem); letter-spacing: -.065em; }
+  .slide-copy > p:last-child { max-width: 26em; margin-top: 26px; color: #ebdfcb; line-height: 1.85; }
+  .slide .hero-art { background: #a48269; }
+  .slide:nth-child(2) .hero-art { background: #ae8b6e; }
+  .slide:nth-child(3) .hero-art { background: #9b765e; }
+  .hero-art--fair img { object-position: 50% 61%; }
+  .hero-art--planning img { object-position: 50% 43%; }
+  .controls { display: flex; align-items: center; min-height: 61px; padding-inline: var(--gutter); }
+  .controls[hidden] { display: none; }
+  .indicators { display: flex; align-items: center; gap: 5px; }
+  .controls button { cursor: pointer; border: 0; background: transparent; padding: 0; min-height: 44px; min-width: 44px; }
+  .indicators button { display: grid; place-items: center; }
+  .indicators button::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #a79f8e; }
+  .indicators button[aria-current="true"]::before { background: #f0d3a4; transform: scale(1.4); }
+  .controls :focus-visible { outline-color: #f0d3a4; }
+  .section { padding-block-start: clamp(58px, 8vw, 112px); }
+  .section-title { margin-bottom: clamp(23px, 4vw, 34px); font: 700 clamp(.925rem, 1.6vw, 1.45rem)/1.35 var(--sans); letter-spacing: -.025em; }
+  .about-quote { font: 700 clamp(1.1rem, 2.133vw, 2.067rem)/1.5 var(--serif); letter-spacing: -.05em; }
+  .about-quote span { color: var(--accent); }
+  .about-copy { color: var(--muted); margin-top: 21px; max-width: 40em; }
+  .placeholder { position: relative; overflow: hidden; background: #e8d7c1; }
+  .placeholder img { position: absolute; inset: 0; }
+  .about-image { margin-top: clamp(30px, 5vw, 68px); aspect-ratio: 32 / 9; }
+  .about-image img { inset: 50% 0 auto; height: 200%; transform: translateY(-50%); object-position: 50% 38%; }
+  .portfolio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .portfolio .placeholder { aspect-ratio: 1.3; }
+  .portfolio figure:nth-child(2) .placeholder { background: #dfc9b4; }
+  .portfolio figure:nth-child(3) .placeholder { background: #ebdecf; }
+  .portfolio figcaption { padding-top: 10px; color: var(--ink); font-weight: 600; }
+  .services { margin-top: 42px; padding-top: 22px; border-top: 1px solid #d7c6b4; display: grid; grid-template-columns: 1fr 2.5fr; gap: 24px; }
+  .services h3 { font: 700 .933rem/1.45 var(--sans); }
+  .services ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; gap: 9px 28px; padding: 0; margin: 0; }
+  #artists { padding-bottom: clamp(44px, 6vw, 80px); }
+  #artists-heading { margin-bottom: 18px; }
+  .seal-window { overflow-x: auto; }
+  .seal-window:has(.is-animated) { overflow: hidden; }
+  .seal-track { display: flex; width: max-content; }
+  .seal-track.is-animated { animation: seal-scroll 25s linear infinite; }
+  .seal-set { display: flex; justify-content: space-around; width: max(480px, calc((100vw + 200px) / 2)); list-style: none; margin: 0; padding: 0; }
+  .seal-set li { width: 80px; height: 80px; flex: 0 0 80px; }
+  .seal-set img { object-fit: contain; }
+  @keyframes seal-scroll { to { transform: translateX(calc(-100% / 3)); } }
+  footer { background: #36251c; color: #f6f0e5; padding-block: 48px 38px; }
+  .footer-main { padding-bottom: 32px; }
+  .footer-main .brand { margin-bottom: 12px; }
+  .footer-main .brand:focus-visible { outline-color: #efd2b2; }
+  .footer-main address { font-style: normal; }
+  .footer-email { color: #efd2b2; text-decoration: underline; text-underline-offset: .2em; }
+  .footer-email:focus-visible { outline-color: #efd2b2; }
+  .copyright { color: #e1d4c3; font-size: .82rem; letter-spacing: .04em; }
+  @media (max-width: 900px) {
+    :root { --gutter: 32px; }
+    .slide-copy { padding-inline: var(--gutter); }
+  }
+  @media (max-width: 650px) {
+    :root { --gutter: 16px; }
+    .header-inner { min-height: 68px; }
+    nav { gap: 18px; }
+    .slide { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }
+    .slide-copy { padding-block: 34px 25px; }
+    .eyebrow { margin-bottom: 13px; letter-spacing: .08em; }
+    .slide-copy > p:last-child { margin-top: 15px; }
+    .hero-art { aspect-ratio: 1.7; }
+    .controls { min-height: 55px; }
+    .about-image { aspect-ratio: 8 / 3; }
+    .services { grid-template-columns: 1fr; }
+    .portfolio { grid-template-columns: 1fr; gap: 24px; }
+    .portfolio .placeholder { aspect-ratio: 1.65; }
+    .portfolio .work-booth { aspect-ratio: 1.3; }
+  }
+  @media (max-width: 360px) {
+    .slide h1, .slide h2 { font-size: 1.3rem; }
+    .slide-copy > p:last-child { font-size: .94rem; }
+    .indicators { gap: 0; }
+    .indicators button { min-width: 36px; }
+    .services ul { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .track { transition: none; }
+    .seal-track.is-animated { animation: none; margin-inline: auto; }
+    .seal-window:has(.is-animated) { overflow-x: auto; }
+    .seal-set[aria-hidden="true"] { display: none; }
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문 바로가기</a>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="온재 홈"><img src="logos/logo.png" alt="온재" width="140" height="42"></a>
+    <nav aria-label="주 메뉴"><a href="#about">소개</a><a href="#work">작업</a><a href="#contact">연락</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section aria-label="온재 소개 슬라이드">
+    <div class="carousel" aria-roledescription="슬라이드 모음">
+      <div class="viewport">
+        <div class="track" id="slides" aria-live="polite">
+          <article class="slide" aria-label="1 / 3">
+            <div class="slide-copy"><p class="eyebrow">민화 · 전통 전시 에이전시</p><h1>전통의 멋을<br>이야기합니다.</h1><p>민화와 전통 미학을 오늘의 관람객에게 재미있고 친근하게 전합니다.</p></div>
+            <div class="placeholder hero-art hero-art--fair">
+              <img src="images/hero-fair.jpg" alt="DDP 외벽에 설치된 2025 대한민국 관광기념품 박람회 현수막" width="1600" height="1300" fetchpriority="high">
+            </div>
+          </article>
+          <article class="slide" aria-label="2 / 3" aria-hidden="true" inert>
+            <div class="slide-copy"><p class="eyebrow">온재가 일하는 태도</p><h2>작품과 공간,<br>사람을 존중합니다.</h2><p>작품에 담긴 이야기와 공간의 맥락을 살피고, 만드는 사람과 관람하는 사람을 함께 생각합니다.</p></div>
+            <div class="placeholder hero-art hero-art--planning">
+              <img src="images/hero-planning.jpg" alt="전시관 도면, 색상 칩과 민화 자료를 펼쳐 두고 회의하는 세 사람의 연출 이미지" width="1600" height="1200" decoding="async">
+            </div>
+          </article>
+          <article class="slide" aria-label="3 / 3" aria-hidden="true" inert>
+            <div class="slide-copy"><p class="eyebrow">전시 기획 및 대행</p><h2>전시 기획부터<br>인쇄, 설치까지.</h2><p>전시의 첫 기획부터 디자인, 인쇄, 현장 설치까지 온재에 맡겨주세요.</p></div>
+            <div class="placeholder hero-art">
+              <img src="images/hero-installation.jpg" alt="사다리와 수평계가 놓인 흰 전시실에서 민화 작품을 설치하는 작업자의 연출 이미지" width="1600" height="1200" decoding="async">
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="controls" hidden>
+        <div class="indicators" aria-label="슬라이드 선택">
+          <button type="button" data-slide="0" aria-controls="slides" aria-current="true" aria-label="전통의 멋"></button>
+          <button type="button" data-slide="1" aria-controls="slides" aria-label="일하는 태도"></button>
+          <button type="button" data-slide="2" aria-controls="slides" aria-label="전시 기획 및 대행"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <h2 class="section-title" id="about-heading">소개</h2>
+      <p class="about-quote">온재<span lang="ko-Hani">溫齋</span>는<br>전통에 대한 온기를 담은<br>따뜻한 서재입니다.</p>
+      <p class="about-copy">온재는 작품을 연구하고 선별하며, 작품 사이의 이야기를 엮어 전시를 구성합니다. 따뜻할 온(溫)과 서재 재(齋)를 합친 온재는 ‘따뜻하게 하는 서재’라는 뜻입니다. 재(齋)는 작업실이자 정신을 가다듬는 공간을 뜻하기도 합니다.</p>
+    </div>
+    <figure class="placeholder about-image">
+      <img src="images/onjae-exhibition.jpg" alt="화애화연 전시장 입구에서 바라본 민화 작품과 전시 포스터" width="2400" height="1740" loading="lazy" decoding="async">
+    </figure>
+  </section>
+  <section class="section" id="work" aria-labelledby="work-heading">
+    <h2 class="section-title wrap" id="work-heading">작업</h2>
+    <div class="portfolio wrap">
+      <figure>
+        <div class="placeholder work-booth"><img src="images/work-booth.jpg" alt="초록색 단청 현수막을 중심으로 배치한 태극태극 박람회 부스" width="1300" height="1000" loading="lazy" decoding="async"></div>
+        <figcaption>2024 대한민국 관광기념품 박람회</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder"><img src="images/work-leaflet.jpg" alt="표지와 안쪽 작품 지면이 드러나도록 펼친 화애화연 3단 리플렛" width="1300" height="1000" loading="lazy" decoding="async"></div>
+        <figcaption>화애화연 전시 기획</figcaption>
+      </figure>
+      <figure>
+        <div class="placeholder"><img src="images/work-mirrors.jpg" alt="석류와 새, 석류나무, 연꽃 그림이 들어간 재랑헌 원형 손거울 세 점의 뒷면" width="1300" height="1000" loading="lazy" decoding="async"></div>
+        <figcaption>재랑헌 기념 상품</figcaption>
+      </figure>
+    </div>
+    <div class="services wrap">
+      <h3>업무 범위</h3>
+      <ul><li>전시 일괄 대행</li><li>리플렛 디자인 및 제작</li><li>SNS 디자인</li><li>굿즈 기획 및 제작</li><li>예산에 맞춘 전반 컨설팅</li></ul>
+    </div>
+  </section>
+  <section class="section" id="artists" aria-labelledby="artists-heading">
+    <h2 class="section-title wrap" id="artists-heading">작가님들</h2>
+    <div class="seal-window">
+      <div class="seal-track" id="seal-track">
+        <ul class="seal-set">
+          <li><img src="seals/seal-01.png" alt="붉은 정사각 인장에 흰 글자" width="80" height="80"></li>
+          <li><img src="seals/seal-02.png" alt="붉은 세로 테두리 안의 글자" width="80" height="80"></li>
+          <li><img src="seals/seal-03.png" alt="붉은 세로 인장에 흰 글자" width="80" height="80"></li>
+          <li><img src="seals/seal-04.png" alt="붉은 정사각 인장에 새긴 두 글자" width="80" height="80"></li>
+          <li><img src="seals/seal-05.png" alt="붉은 원형 테두리 안의 한글" width="80" height="80"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-main">
+      <a class="brand" href="#top" aria-label="온재 홈"><img src="logos/logo_wt.png" alt="온재" width="140" height="42"></a>
+      <address>
+        서울시 송파구 송파대로 26길 8.<br>
+        <a class="footer-email" href="mailto:mce_studio@naver.com">mce_studio@naver.com</a>
+      </address>
+    </div>
+    <p class="copyright">© 2026 ONJAE. ALL RIGHT RESERVED.</p>
+  </div>
+</footer>
+<script>
+  const track = document.querySelector('.track');
+  const slides = [...track.children];
+  const controls = document.querySelector('.controls');
+  const indicators = [...controls.querySelectorAll('[data-slide]')];
+  let current = 0;
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    track.style.setProperty('--offset', (-100 * current) + '%');
+    slides.forEach((slide, position) => {
+      const active = position === current;
+      slide.inert = !active;
+      if (active) slide.removeAttribute('aria-hidden');
+      else slide.setAttribute('aria-hidden', 'true');
+    });
+    indicators.forEach((button, position) => {
+      if (position === current) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  }
+
+  indicators.forEach((button, index) => button.addEventListener('click', () => showSlide(index)));
+  controls.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    indicators[current].focus();
+  });
+  controls.hidden = false;
+
+  const sealTrack = document.getElementById('seal-track');
+  const sealSet = sealTrack.firstElementChild;
+  for (let copy = 0; copy < 2; copy += 1) {
+    const repeatedSeals = sealSet.cloneNode(true);
+    repeatedSeals.setAttribute('aria-hidden', 'true');
+    sealTrack.append(repeatedSeals);
+  }
+  sealTrack.classList.add('is-animated');
+</script>
+</body>
+</html>
